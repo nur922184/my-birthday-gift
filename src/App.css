@@ -1,0 +1,506 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.app {
+  transition: all 0.3s ease;
+}
+
+.app.dark-mode {
+  background: linear-gradient(135deg, #1e1e2f 0%, #2d2d44 100%);
+  color: #fff;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle,
+.music-toggle,
+.share-toggle {
+  position: fixed;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: none;
+  font-size: 24px;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.3s;
+}
+
+.dark-mode-toggle {
+  right: 20px;
+}
+
+.music-toggle {
+  right: 80px;
+}
+
+.share-toggle {
+  right: 140px;
+}
+
+.dark-mode-toggle:hover,
+.music-toggle:hover,
+.share-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Confetti Effect */
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-size: 24px;
+  animation: confetti-fall 3s ease-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* Welcome Section */
+.welcome-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.welcome-animation {
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.birthday-title {
+  font-size: 3rem;
+  background: linear-gradient(135deg, #fff, #ffd89b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.balloons {
+  font-size: 3rem;
+  animation: float 3s ease-in-out infinite;
+  margin: 20px 0;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.thank-you-message {
+  margin: 30px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.thank-you-message h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.typing-effect {
+  font-size: 1.2rem;
+  margin: 20px 0;
+  overflow: hidden;
+  border-right: 2px solid #fff;
+  white-space: nowrap;
+  animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #fff;
+  }
+}
+
+/* Wish Counter */
+.ticks {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.wish-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 20px 40px;
+  border-radius: 50px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.counter-icon {
+  font-size: 2rem;
+}
+
+.counter-number {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.counter-text {
+  font-size: 1.2rem;
+}
+
+/* Features Section */
+.features-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Gift Button */
+.gift-button,
+.quiz-button {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gift-button:hover,
+.quiz-button:hover {
+  transform: scale(1.05);
+}
+
+.gift-reveal {
+  text-align: center;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gift-content {
+  background: linear-gradient(135deg, #ffd89b 0%, #ff6b6b 100%);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.gift-emoji {
+  font-size: 3rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.gift-message {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.gallery-item {
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.memory-placeholder {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  padding: 40px 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.caption {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Message Wall */
+.message-wall {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.message-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.message-input input,
+.message-input textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+}
+
+.message-input button {
+  padding: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.message-input button:hover {
+  transform: scale(1.05);
+}
+
+.messages-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.message-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+.message-item strong {
+  color: #ffd89b;
+}
+
+.message-item small {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.no-messages {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.7;
+}
+
+/* Quiz */
+.quiz-container {
+  text-align: center;
+}
+
+.quiz-container h4 {
+  margin-bottom: 15px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-options button {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.quiz-options button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(5px);
+}
+
+.quiz-progress {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+/* Balloon Game */
+.balloon-game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.balloon {
+  font-size: 3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s;
+  animation: float 3s ease-in-out infinite;
+}
+
+.balloon:hover {
+  transform: scale(1.2);
+}
+
+/* Auto Reply Demo */
+.auto-reply-demo {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.reply-bubble {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 20px;
+  display: inline-block;
+  animation: fadeIn 0.5s;
+}
+
+/* Spacer */
+#spacer {
+  height: 50px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .birthday-title {
+    font-size: 2rem;
+  }
+  
+  .features-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .wish-counter {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .typing-effect {
+    font-size: 1rem;
+    white-space: normal;
+    border-right: none;
+  }
+  
+  .balloon-game {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
