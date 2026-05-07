@@ -14,7 +14,7 @@ function App() {
   const [specialMessage, setSpecialMessage] = useState('')
   const [isLoading, setIsLoading] = useState(true) // লোডিং স্টেট
 
-  const { isPlaying, toggle } = useAudio('music.mp3')
+  const { isPlaying, toggle } = useAudio('/public/music.mp3')
 
   // লোডিং শেষ করার টাইমার
   useEffect(() => {
