@@ -1,22 +1,37 @@
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 
 export default function useAudio(src) {
-  const [audio] = useState(() => {
-    const a = new Audio(src)
-    a.loop = true
-    a.volume = 0.5
-    return a
-  })
-
+  const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
-  const toggle = () => {
-    if (isPlaying) {
+  useEffect(() => {
+    const audio = new Audio(src)
+    audio.loop = true
+    audio.volume = 0.5
+
+    audioRef.current = audio
+
+    return () => {
       audio.pause()
-    } else {
-      audio.play().catch(() => {})
     }
-    setIsPlaying(!isPlaying)
+  }, [src])
+
+  const toggle = async () => {
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    try {
+      if (isPlaying) {
+        audio.pause()
+        setIsPlaying(false)
+      } else {
+        await audio.play()
+        setIsPlaying(true)
+      }
+    } catch (error) {
+      console.log("Audio play failed:", error)
+    }
   }
 
   return { isPlaying, toggle }
