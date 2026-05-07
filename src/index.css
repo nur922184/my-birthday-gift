@@ -2,46 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes bounce {
+@layer base {
+  body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* আপনার কাস্টম অ্যানিমেশন */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-10px);
   }
 }
 
-.animate-bounce {
-  animation: bounce 0.5s ease-in-out;
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out;
 }
 
-/* স্ক্রলবার কাস্টমাইজ */
-::-webkit-scrollbar {
-  width: 8px;
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-:root {
-  --bg: #0a0a0a;
-  --card: #111111;
-  --muted: #a1a1aa;
-  --accent: #ec4899;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg);
+.delay-1000 {
+  animation-delay: 1s;
 }
