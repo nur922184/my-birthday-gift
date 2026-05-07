@@ -12,7 +12,7 @@ function App() {
   const [birthdayWishes, setBirthdayWishes] = useState([])
   const [specialMessage, setSpecialMessage] = useState('')
 
-  const { isPlaying, toggle } = useAudio('/music.mp3')
+  const { isPlaying, toggle } = useAudio('./music/music.mp3')
 
   useEffect(() => {
     const name = new URLSearchParams(window.location.search).get('name')
